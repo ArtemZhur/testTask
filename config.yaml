@@ -1,0 +1,7 @@
+api:
+  base_url: https://httpbin.org  # Uses env var HTTPBIN_URL, defaults to http://localhost:80
+retry:
+  max_attempts: 3  # Maximum retry attempts for the retry decorator
+  backoff_factor: 1  # Base seconds for exponential backoff (1s, 2s, 4s, ...)
+logging:
+  level: INFO  # Logging level (DEBUG, INFO, WARNING, ERROR)
