@@ -1,16 +1,17 @@
+import os
+
 import allure
 import requests
 from pydantic import BaseModel, ValidationError
 
 class Controller:
-    BASE_URL = "https://httpbin.org/"
 
     def __init__(self):
         self.session = requests.Session()
 
     def make_request_and_validate(self, endpoint, method, expected_status_code, response_model=None):
         with allure.step(f"Making {method} request to {endpoint}"):
-            response = requests.request(method, f"{self.BASE_URL}/{endpoint.lstrip('/')}")
+            response = requests.request(method, f"{os.environ.get("HTTPBIN_URL")}/{endpoint.lstrip('/')}")
             allure.attach(
                 f"METHOD: {method}\nURL: {response.url}\nHEADERS: {dict(response.request.headers)}\nBODY: {response.request.body or 'N/A'}",
                 name="Request Details",

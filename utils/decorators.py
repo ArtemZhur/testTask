@@ -44,3 +44,22 @@ def retry(func):
         return None
 
     return wrapper
+
+
+def validate_delay(expected_delay):
+    import time
+    from functools import wraps
+
+    def decorator(func):
+        @wraps(func)
+        def wrapper(*args, **kwargs):
+            start = time.time()
+            func(*args, **kwargs)
+            elapsed = time.time() - start
+
+            if not (expected_delay <= elapsed <= expected_delay + 1):
+                raise AssertionError(
+                    f"Expected delay ~{expected_delay}s, but got {elapsed:.2f}s"
+                )
+        return wrapper
+    return decorator

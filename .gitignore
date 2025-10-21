@@ -1,4 +1,5 @@
 .venv
 grafana
-prometheus.yml
+prometheus/__pycache__
 allure-results
+.idea

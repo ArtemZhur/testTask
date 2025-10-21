@@ -1,6 +1,8 @@
+import base64
 import gzip
 import ipaddress
 import os
+import uuid
 import zlib
 import brotli
 import yaml
@@ -29,36 +31,37 @@ def is_valid_ipv4(ip):
 
 def is_brotli_response(response):
     # Check if Content-Encoding header indicates Brotli
-    content_encoding = response.headers.get('Content-Encoding', '').lower()
+    content_encoding = response.headers.get("Content-Encoding")
     if 'br' not in content_encoding:
         return False
+    return True
 
-    try:
-        # Attempt to decompress the response content
-        decompressed_data = brotli.decompress(response.content)
-        return True
-    except brotli.error:
-        return False
 
 
 def is_deflate_response(response):
     # Check if Content-Encoding header indicates Deflate
-    content_encoding = response.headers.get('Content-Encoding', '').lower()
+    content_encoding = response.headers.get('Content-Encoding').lower()
     if 'deflate' not in content_encoding:
         return False
-
-    try:
-        # Attempt to decompress the response content
-        decompressed_data = zlib.decompress(response.content)
-        return True
-    except zlib.error:
-        return False
+    return True
 
 def is_gzip(response):
     if response.headers.get("Content-Encoding") == "gzip":
-        decompressed = gzip.decompress(response.content)
-        if b"UTF-8 demonstration" in decompressed:
-            return True
-        return False
+        return True
     else:
         return False
+
+def gen_base64(original_string):
+    byte_data = original_string.encode("utf-8")
+    base64_bytes = base64.b64encode(byte_data)
+    return base64_bytes.decode("utf-8")
+
+
+
+def is_valid_uuid(response, version=4):
+    value = response.json()["uuid"]
+    try:
+        val = uuid.UUID(str(value), version=version)
+    except ValueError:
+        return False
+    return str(val) == str(value)

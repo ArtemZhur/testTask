@@ -20,7 +20,6 @@ class RequestInspection(Controller):
                                                   response_model=CacheResponse,
 
         )
-        pprint.pprint(response.json())
         return response.json()
 
     def get_ip(self,
@@ -34,7 +33,6 @@ class RequestInspection(Controller):
                                                   response_model=OriginData
 
         )
-        pprint.pprint(response.json())
         return response.json()
 
     def get_user_agent(self,
@@ -48,5 +46,4 @@ class RequestInspection(Controller):
                                                   response_model=UserAgentHeader
 
         )
-        pprint.pprint(response.json())
         return response.json()

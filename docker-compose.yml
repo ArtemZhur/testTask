@@ -1,6 +1,13 @@
 version: '3.9'
 
 services:
+  httpbin:
+    image: kennethreitz/httpbin
+    container_name: httpbin
+    ports:
+      - "80:80"
+    restart: unless-stopped
+
   zookeeper:
     image: wurstmeister/zookeeper
     ports:

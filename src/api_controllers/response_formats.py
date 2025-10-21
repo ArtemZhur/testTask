@@ -15,7 +15,7 @@ class ResponseFormats(Controller):
                                                   expected_status_code=expected_status_code,
 
         )
-        pprint.pprint(response)
+
         return response
 
     def get_deflate(self,
@@ -28,7 +28,7 @@ class ResponseFormats(Controller):
                                                   expected_status_code=expected_status_code,
 
         )
-        pprint.pprint(response.text)
+
         return response
 
     def get_deny(self,
@@ -41,7 +41,7 @@ class ResponseFormats(Controller):
                                                   expected_status_code=expected_status_code,
 
         )
-        pprint.pprint(response.text)
+
         return response
 
 
@@ -55,7 +55,7 @@ class ResponseFormats(Controller):
                                                   expected_status_code=expected_status_code,
 
         )
-        pprint.pprint(response.text)
+
         return response
 
     def get_gzip(self,
@@ -68,7 +68,7 @@ class ResponseFormats(Controller):
                                                   expected_status_code=expected_status_code,
 
         )
-        pprint.pprint(response.text)
+
         return response
 
     def get_html(self,
@@ -81,7 +81,7 @@ class ResponseFormats(Controller):
                                                   expected_status_code=expected_status_code,
 
         )
-        pprint.pprint(response.text)
+
         return response
 
     def get_json(self,
@@ -94,7 +94,7 @@ class ResponseFormats(Controller):
                                                   expected_status_code=expected_status_code,
 
         )
-        pprint.pprint(response.text)
+
         return response
 
     def get_robots_txt(self,
@@ -107,7 +107,7 @@ class ResponseFormats(Controller):
                                                   expected_status_code=expected_status_code,
 
         )
-        pprint.pprint(response.text)
+
         return response
 
     def get_xml(self,
@@ -120,5 +120,5 @@ class ResponseFormats(Controller):
                                                   expected_status_code=expected_status_code,
 
         )
-        pprint.pprint(response.text)
+
         return response

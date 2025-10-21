@@ -1,9 +1,11 @@
 import json
+import logging
 import os
 
 import allure
 
 from src.data.data_generator import generate_test_message
+from utils.helpers import config
 
 
 @allure.feature("Kafka Messaging")

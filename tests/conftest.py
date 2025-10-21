@@ -1,21 +1,29 @@
+import logging
 import os
-import threading
-import time
 from typing import Union, Dict
-
 import allure
 import pytest
+from dotenv import load_dotenv
 
+from src.api_controllers.dynamic_data import DynamicData
 from src.api_controllers.request_inspection import RequestInspection
 from src.api_controllers.response_formats import ResponseFormats
-from dotenv import load_dotenv
 
 from src.kafka.client import KafkaClient
 from src.kafka.messaging import KafkaHandler
-from src.metrics_server import TEST_COUNTER, TEST_DURATION, start_metrics
 from utils.helpers import config
-from prometheus_client import CollectorRegistry, Histogram, push_to_gateway, start_http_server
-from prometheus_client import Counter, Histogram
+
+load_dotenv()
+
+
+LOG_LEVEL = os.getenv("LOG_LEVEL", "INFO").upper()
+
+# Configure global logging once for all tests
+logging.basicConfig(
+    level=getattr(logging, LOG_LEVEL, logging.INFO),
+    format="%(asctime)s [%(levelname)s] %(name)s: %(message)s",
+)
+
 
 def pytest_metrics_add_labels(session: pytest.Session, exitstatus: Union[int, pytest.ExitCode]) -> Dict[str, str]:
     """Add custom labels to all metrics."""
@@ -43,18 +51,14 @@ def request_inspection():
 def response_formats():
     return ResponseFormats()
 
-@pytest.fixture(scope="session")
-def base_url():
-    return config()['api']['base_url']
-
-@pytest.fixture()
-def queue_name():
-    return os.getenv('QUEUE_NAME')
+@pytest.fixture
+def dynamic_data():
+    return DynamicData()
 
 @pytest.fixture(autouse=True)
 def allure_environment():
     with allure.step("Environment Setup"):
-        allure.attach(f"Base URL: {config()['api']['base_url']}", name="API Base URL", attachment_type=allure.attachment_type.TEXT)
+        allure.attach(f"Base URL: {os.environ.get("HTTPBIN_URL")}", name="API Base URL", attachment_type=allure.attachment_type.TEXT)
         allure.attach(f"Max Retries: {config()['retry']['max_attempts']}", name="Retry Config", attachment_type=allure.attachment_type.TEXT)
 
 

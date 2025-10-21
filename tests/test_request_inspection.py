@@ -8,9 +8,6 @@ import allure
 from utils.decorators import retry
 
 
-logging.basicConfig(level=config()['logging']['level'])
-logger = logging.getLogger(__name__)
-
 @allure.feature("HTTPBin API")
 @allure.story("Request Inspection")
 class TestRequestInspection:

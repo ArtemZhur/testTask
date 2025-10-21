@@ -1,40 +1,53 @@
-Python 3.8 or higher
-pip (Python package manager)
-Virtualenv (recommended for isolated environments)
+# HTTPBin Test Automation Project
 
-Setting Up the Environment Locally
+A comprehensive test automation framework for testing [httpbin.org](https://httpbin.org) API endpoints, integrated with Kafka for event processing and Prometheus/Grafana for monitoring.
 
-Clone the RepositoryClone this repository to your local machine:
-git clone <repository-url>
-cd api-html-validator
+## Project Overview
 
+This project provides:
+- Automated API testing for httpbin.org endpoints
+- Kafka integration for test event processing
+- Prometheus metrics collection and Grafana dashboards
+- Dockerized test environment
 
-Create a Virtual EnvironmentSet up a virtual environment to manage dependencies:
-python -m venv venv
-source venv/bin/activate  # On Windows: venv\Scripts\activate
+## Prerequisites
 
-
-Install DependenciesInstall the required Python packages:
-pip install -r requirements.txt 
+- Docker and Docker Compose
+- Python 3.9+
 
 
-Running the Tests
-
-Ensure Virtual Environment is ActiveActivate the virtual environment if not already active:
-source venv/bin/activate  # On Windows: venv\Scripts\activate
+## Quick Start
+`docker compose up -d` # Start all services
 
 
-To run containers: 
-docker compose up -d 
+### Start the infrastructure
+docker-compose up -d httpbin zookeeper kafka pushgateway prometheus grafana
 
-Run TestsExecute the test suite using pytest:
-pytest tests/ -v -s  --alluredir=allure-results
+### Run tests
+docker-compose up test_runner
+
+### View results
+docker-compose logs test_runner
 
 
-Troubleshooting
+## Services Overview
 
-ModuleNotFoundError: Ensure the virtual environment is active and dependencies are installed.
-Network Errors: Verify the API URL is accessible and your internet connection is stable.
-Test Failures: Check the test logs in the terminal or enable verbose mode with pytest -v.
+| Service | Port | Purpose |
+|---------|------|---------|
+| httpbin | 80 | Test API endpoints |
+| Zookeeper | 2181 | Kafka coordination |
+| Kafka | 9092 | Message brokering |
+| Pushgateway | 9091 | Metrics collection |
+| Prometheus | 9090 | Metrics storage & querying |
+| Grafana | 3000 | Metrics visualization |
+| Test Runner | - | Automated test execution |
 
-For further assistance, please open an issue in the repository.
+## Access Services
+
+- **httpbin**: http://localhost
+- **Prometheus**: http://localhost:9090
+- **Grafana**: http://localhost:3000 (default credentials: admin/admin)
+- **Pushgateway**: http://localhost:9091
+
+## local tests run
+`pytest -s -v tests/ --alluredir=report`
